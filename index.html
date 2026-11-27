@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BAD COFFEE — Coffee without boring</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { ink:'#111111', paper:'#F3F0E8', orange:'#FF5A1F', pink:'#FFB7C5' },
+                    fontFamily: { display:['Archivo','Helvetica Neue','Arial','sans-serif'], body:['Inter','Helvetica Neue','Arial','sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root{
+            --ink:#111111;
+            --paper:#F3F0E8;
+            --orange:#FF5A1F;
+            --pink:#FFB7C5;
+            --hair:rgba(17,17,17,.18);
+            --hair-inv:rgba(243,240,232,.22);
+            --gutter: clamp(16px, 3.4vw, 56px);
+        }
+
+        :root:not([data-theme="light"]) {
+            color-scheme: light;
+        }
+    </style>
+</head>
+<body>
+    <div class="prog" id="prog"></div>
+    <header class="nav is-dark" id="nav">
+        <div class="wrap flex items-center justify-between py-4">
+            <a href="#top" class="disp text-[15px]" style="font-variation-settings:'wdth' 118,'wght' 900;">BAD COFFEE</a>
+            <nav class="hidden md:flex items-center gap-9 meta">
+                <a class="nav-link" href="#menu" data-ru="Меню">Menu</a>
+                <a class="nav-link" href="#lab" data-ru="Кофе-лаб">Coffee lab</a>
+                <a class="nav-link" href="#place" data-ru="Локация">Place</a>
+                <a class="nav-link" href="#events" data-ru="События">Events</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <span class="meta hidden sm:inline num" id="clock">08:00 — 23:00</span>
+                <a href="#place" class="meta px-4 py-2 border border-current hover:bg-orange hover:border-orange hover:text-ink transition-colors" data-ru="Найти нас">Find us</a>
+                <button id="langBtn" type="button" class="meta px-3 py-2 border border-current" aria-label="Switch language">RU</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- =========================== HERO =========================== -->
+        <section id="top" class="bg-ink text-paper pt-28 md:pt-32 relative overflow-hidden">
+            <div class="absolute inset-0 z-0 pointer-events-none select-none">
+                <img src="images/banner.jpg" alt="" class="w-full h-full object-cover object-center">
+                <div class="absolute inset-0 bg-gradient-to-r from-ink via-ink/50 to-transparent"></div>
+            </div>
+            <div class="wrap">
+                <div class="flex items-start justify-between gap-6 pb-8 md:pb-14 relative z-10">
+                    <div class="meta leading-[1.9]">
+                        <div data-ru="Санкт-Петербург">St. Petersburg</div>
+                        <div class="num opacity-60">59.9386° N / 30.3141° E</div>
+                    </div>
+                    <div class="meta text-right leading-[1.9]">
+                        <div class="num">08:00 — 23:00</div>
+                        <div class="opacity-60" data-ru="Каждый день? Конечно">Every day? Absolutely</div>
+                    </div>
+                </div>
+
+                <div class="relative">
+
+                    <h1 class="relative z-10">
+                        <span class="disp hero-word block clip" data-ru="Кофе">Coffee</span>
+                        <span class="disp hero-sub block mt-2 md:mt-4 text-paper/95" data-ru="Без">Without</span>
+                        <span class="disp hero-sub block" data-ru="Скуки<span class=&quot;text-orange&quot;>.</span>">Boring<span class="text-orange">.</span></span>
+                    </h1>
+
+                    <div class="relative z-10 grid md:grid-cols-12 gap-8 items-end pt-10 md:pt-16 pb-16 md:pb-24">
+                        <div class="md:col-span-5">
+                            <p class="text-[15px] leading-[1.65] text-paper/70 max-w-[42ch]" data-ru="Небольшая кофейня на Литейном, где любят хороший кофе, классную музыку и хорошее настроение.">
+                                A small coffee spot on Liteyny with a big love for good coffee, great music and good vibes.
+                            </p>
+                            <a href="#menu" class="group inline-flex items-center gap-4 mt-8 bg-orange text-ink px-7 py-4">
+                                <span class="meta" data-ru="Смотреть меню">View menu</span>
+                                <span class="text-lg transition-transform duration-500 group-hover:translate-x-1.5">→</span>
+                            </a>
+                        </div>
+                        <div class="md:col-span-3 md:col-start-9 meta text-paper/55 leading-[2] num">
+                            <div class="flex justify-between" data-ru='<span>Основан</span><span class="text-paper">2019</span>'><span>Est.</span><span class="text-paper">2019</span></div>
+                            <div class="flex justify-between" data-ru='<span>Обжарка</span><span class="text-paper">своя</span>'><span>Roast</span><span class="text-paper">In-house</span></div>
+                            <div class="flex justify-between" data-ru='<span>Мест</span><span class="text-paper">14</span>'><span>Seats</span><span class="text-paper">14</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================== TICKER =========================== -->
+        <div class="ticker border-y border-paper/15 py-3" aria-hidden="true">
+            <div class="ticker-track meta text-orange" id="ticker">
+                <span data-ru="Открыто до 23:00">Open till 23:00</span><span class="text-paper/40">✱</span>
+                <span data-ru="Кофе без лишнего шума">Coffee without the noise</span><span class="text-paper/40">✱</span>
+                <span data-ru="Сначала кофе. Потом решения.">Coffee first. Decisions later</span><span class="text-paper/40">✱</span>
+                <span data-ru="Место для своих">A place to feel at home</span><span class="text-paper/40">✱</span>
+                <span data-ru="Здесь можно просто посидеть">You can just sit here</span><span class="text-paper/40">✱</span>
+                <span data-ru="Мы тоже не выспались">We didn't sleep either</span><span class="text-paper/40">✱</span>
+                <span data-ru="Не торопись. Кофе никуда не убежит">Take your time. Coffee isn't going anywhere</span><span class="text-paper/40">✱</span>
+
+                <span data-ru="Открыто до 23:00">Open till 23:00</span><span class="text-paper/40">✱</span>
+                <span data-ru="Кофе без лишнего шума">Coffee without the noise</span><span class="text-paper/40">✱</span>
+                <span data-ru="Сначала кофе. Потом решения.">Coffee first. Decisions later</span><span class="text-paper/40">✱</span>
+                <span data-ru="Место для своих">A place to feel at home</span><span class="text-paper/40">✱</span>
+                <span data-ru="Здесь можно просто посидеть">You can just sit here</span><span class="text-paper/40">✱</span>
+                <span data-ru="Мы тоже не выспались">We didn't sleep either</span><span class="text-paper/40">✱</span>
+                <span data-ru="Не торопись. Кофе никуда не убежит">Take your time. Coffee isn't going anywhere</span><span class="text-paper/40">✱</span>
+            </div>
+        </div>
+
+        <!-- =========================== MENU =========================== -->
+        <section id="menu" class="bg-paper py-[clamp(70px,10vw,150px)]">
+            <div class="wrap">
+                <div class="flex items-start justify-between gap-8 mb-[clamp(36px,6vw,80px)]">
+                    <div>
+                        <div class="meta text-ink/45 mb-5 num" data-ru="01 / Меню">01 / Menu</div>
+                        <h2 class="disp disp--tight text-[clamp(40px,8.4vw,128px)] max-w-[14ch] rv" data-ru="Пять напитков.<br>И каждый - как надо.">Five drinks.<br>Done properly.</h2>
+                    </div>
+                    <p class="hidden lg:block text-[13.5px] leading-[1.7] text-ink/60 max-w-[30ch] pt-2 rv" data-ru="Меню специально короткое.">
+                        The list stays short on purpose.
+                    </p>
+                </div>
+
+                <div id="menu-list">
+                    <div class="mrow" data-shot="espresso" tabindex="0">
+                        <span class="meta text-ink/35 num pt-3">01</span>
+                        <div data-ru='<span class="disp mname">Эспрессо</span><span class="mdesc">Небольшой, крепкий и без лишних слов</span>'>
+                            <span class="disp mname">Espresso</span>
+                            <span class="mdesc">Small, strong and straight to the point</span>
+                        </div>
+                        <span class="disp mprice num">190 ₽</span>
+                    </div>
+
+                    <div class="mrow" data-shot="americano" tabindex="0">
+                        <span class="meta text-ink/35 num pt-3">02</span>
+                        <div data-ru='<span class="disp mname">Американо</span><span class="mdesc">Эспрессо, горячая вода и никакой спешки</span>'>
+                            <span class="disp mname">Americano</span>
+                            <span class="mdesc">Espresso, hot water and plenty of room to breathe</span>
+                        </div>
+                        <span class="disp mprice num">210 ₽</span>
+                    </div>
+
+                    <div class="mrow" data-shot="flatwhite" tabindex="0">
+                        <span class="meta text-ink/35 num pt-3">03</span>
+                        <div data-ru='<span class="disp mname">Флэт уайт</span><span class="mdesc">Нежный, молочный и ровно такого размера, как нужно</span>'>
+                            <span class="disp mname">Flat white</span>
+                            <span class="mdesc">Smooth, creamy and just the right size</span>
+                        </div>
+                        <span class="disp mprice num">290 ₽</span>
+                    </div>
+
+                    <div class="mrow" data-shot="cappuccino" tabindex="0">
+                        <span class="meta text-ink/35 num pt-3">04</span>
+                        <div data-ru='<span class="disp mname">Капучино</span><span class="mdesc">Хорошая пенка. Отличный кофе. Без корицы, без шоколадной пудры</span>'>
+                            <span class="disp mname">Cappuccino</span>
+                            <span class="mdesc">Good foam. Great coffee. No cinnamon required</span>
+                        </div>
+                        <span class="disp mprice num">280 ₽</span>
+                    </div>
+
+                    <div class="mrow" data-shot="latte" tabindex="0">
+                        <span class="meta text-ink/35 num pt-3">05</span>
+                        <div data-ru='<span class="disp mname">Латте</span><span class="mdesc">Мягкий, молочный и сладкий без сиропов</span>'>
+                            <span class="disp mname">Latte</span>
+                            <span class="mdesc">Soft, milky and naturally sweet</span>
+                        </div>
+                        <span class="disp mprice num">300 ₽</span>
+                    </div>
+                </div>
+
+                <div class="mt-10 flex flex-wrap items-center justify-between gap-6">
+                    <span class="meta text-ink/45" data-ru="Фильтр меняется каждую неделю — спросите у бариста">Filter brew changes weekly — ask at the bar</span>
+                    <span class="meta text-ink/45 num" data-ru="Наличные / карта / перевод">Cash / card / transfer</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- FLOATING HOVER SHOT -->
+        <div class="float-shot plate" id="shot" aria-hidden="true">
+            <img id="shot-img" src="" alt="">
+            <div class="vig"></div>
+        </div>
+
+        <!-- =========================== COFFEE LAB =========================== -->
+        <section id="lab" class="bg-ink text-paper py-[clamp(70px,10vw,150px)] overflow-hidden">
+            <div class="wrap">
+                <div class="flex flex-wrap items-end justify-between gap-6 mb-[clamp(30px,5vw,70px)]">
+                    <div>
+                        <div class="meta text-paper/45 mb-5 num" data-ru="02 / Кофе-лаб">02 / Coffee lab</div>
+                        <h2 class="disp text-[clamp(38px,7.4vw,112px)] rv" data-ru="Четыре шага.<br>Никаких секретов.">Four moves,<br>nothing hidden.</h2>
+                    </div>
+                    <p class="text-[13.5px] leading-[1.7] text-paper/55 max-w-[34ch] rv" data-ru="Всё происходит прямо здесь, в нескольких шагах от стойки. Смотри, задавай вопросы, интересуйся.">
+                        Everything happens right here, a few steps from the counter. Watch, ask questions, get curious.
+                    </p>
+                </div>
+
+                <div id="steps">
+                    <div class="step grid md:grid-cols-12 gap-6 items-center rv">
+                        <div class="md:col-span-3 disp step-n num">01</div>
+                        <div class="md:col-span-4">
+                            <h3 class="disp text-[clamp(26px,3.6vw,54px)]" data-ru="Зёрна">Beans</h3>
+                            <p class="text-[14px] leading-[1.7] text-paper/60 mt-4 max-w-[36ch]" data-ru="Хороший кофе начинается с хороших зёрен. Мы выбираем разные сорта и иногда их меняем.">
+                                Good coffee starts with good beans.
+                                We choose a few varieties and change them from time to time.
+                            </p>
+                        </div>
+                        <div class="md:col-span-4 md:col-start-9 meta text-paper/45 num flex justify-between border-t border-paper/15 pt-4" data-ru='<span>Колумбия</span><span class="text-orange">1350 м</span>'>
+                            <span>Colombia</span><span class="text-orange">1350 m</span>
+                        </div>
+                    </div>
+                    <div class="arrow py-2 md:pl-[6%]">↓</div>
+
+                    <div class="step grid md:grid-cols-12 gap-6 items-center rv">
+                        <div class="md:col-span-3 disp step-n num">02</div>
+                        <div class="md:col-span-4">
+                            <h3 class="disp text-[clamp(26px,3.6vw,54px)]" data-ru="Помол">Grind</h3>
+                            <p class="text-[14px] leading-[1.7] text-paper/60 mt-4 max-w-[36ch]" data-ru="Зёрна перемалываются прямо перед приготовлением. Свежий кофе - вкуснее.">
+                                The beans are ground right before brewing.
+                                Fresh is better.
+                            </p>
+                        </div>
+                        <div class="md:col-span-4 md:col-start-9 meta text-paper/45 num flex justify-between border-t border-paper/15 pt-4" data-ru='<span>Свежемолотый</span><span class="text-orange">18,0 г</span>'>
+                            <span>Fresh grind</span><span class="text-orange">18.0 g</span>
+                        </div>
+                    </div>
+                    <div class="arrow py-2 md:pl-[6%]">↓</div>
+
+                    <div class="step grid md:grid-cols-12 gap-6 items-center rv">
+                        <div class="md:col-span-3 disp step-n num">03</div>
+                        <div class="md:col-span-4">
+                            <h3 class="disp text-[clamp(26px,3.6vw,54px)]" data-ru="Заварка">Brew</h3>
+                            <p class="text-[14px] leading-[1.7] text-paper/60 mt-4 max-w-[36ch]" data-ru="Горячая вода, кофе и немного терпения. Вот здесь и начинается магия.">
+                                Hot water, coffee and a little patience.
+                                That's where the magic happens.
+                            </p>
+                        </div>
+                        <div class="md:col-span-4 md:col-start-9 meta text-paper/45 num flex justify-between border-t border-paper/15 pt-4" data-ru='<span>Соотношение 1 : 2,1</span><span class="text-orange">27 с</span>'>
+                            <span>1 : 2.1</span><span class="text-orange">27 s</span>
+                        </div>
+                    </div>
+                    <div class="arrow py-2 md:pl-[6%]">↓</div>
+
+                    <div class="step grid md:grid-cols-12 gap-6 items-center border-b border-paper/20 rv">
+                        <div class="md:col-span-3 disp step-n text-orange num">04</div>
+                        <div class="md:col-span-4">
+                            <h3 class="disp text-[clamp(26px,3.6vw,54px)]" data-ru="Напиток">Drink</h3>
+                            <p class="text-[14px] leading-[1.7] text-paper/60 mt-4 max-w-[36ch]" data-ru="И наконец - твой кофе. Можно взять с собой или остаться ненадолго.">
+                                And finally - your coffee.
+                                Take it with you or stay for a while.
+                            </p>
+                        </div>
+                        <div class="md:col-span-4 md:col-start-9 meta text-paper/45 num flex justify-between border-t border-paper/15 pt-4" data-ru='<span>Керамика внутри, бумага снаружи</span><span class="text-orange">Сейчас</span>'>
+                            <span>Ceramic in, paper out</span><span class="text-orange">Now</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================== PLACE =========================== -->
+        <section id="place" class="bg-paper py-[clamp(70px,10vw,150px)] overflow-hidden">
+            <div class="wrap">
+                <div class="meta text-ink/45 mb-5 num"
+                     data-ru="03 / Локация">
+                    03 / Place
+                </div>
+
+                <div class="grid grid-cols-12 gap-[clamp(16px,2vw,32px)] items-center">
+
+                    <!-- PHOTO -->
+                    <figure class="plate clip col-span-12 md:col-span-7 h-[clamp(300px,42vw,560px)] relative">
+                        <img src="images/place-main.jpg" alt="Интерьер BAD COFFEE" class="w-full h-full object-cover">
+                        <div class="vig"></div>
+
+                        <figcaption class="absolute left-5 bottom-5 z-[4] meta text-paper/80" data-ru="Зал, 17:40">The room, 17:40</figcaption>
+                    </figure>
+
+                    <!-- ADDRESS -->
+                    <div class="col-span-12 md:col-span-5 md:pl-[clamp(10px,3vw,50px)]">
+
+                        <h2 class="disp text-[clamp(36px,5vw,74px)] leading-[.86] rv" data-ru="Литейный<br>пр., 12">Liteyny<br>ave. 12</h2>
+
+                        <div class="meta text-ink/45 mt-5 leading-[2]">
+                            <div data-ru="Санкт-Петербург">St. Petersburg</div>
+
+                            <div class="num" data-ru="Пн — Вс / 08:00 — 23:00">Mon — Sun / 08:00 — 23:00</div>
+                        </div>
+
+                        <p class="text-[14px] leading-[1.7] text-ink/60 mt-6 max-w-[32ch]" data-ru="Небольшое место на Литейном, где можно взять кофе с собой или просто остаться на пару минут.">
+                            A small spot on Liteyny where you can grab a coffee
+                            or stay for a while.
+                        </p>
+
+                        <a href="#top" class="group inline-flex items-center gap-3 mt-7 border-b-2 border-ink pb-2">
+                            <span class="meta" data-ru="Открыть на карте">Open in maps</span>
+                            <span class="transition-transform duration-500 group-hover:translate-x-1">↗</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================== EVENTS =========================== -->
+        <section id="events" class="bg-ink text-paper py-[clamp(70px,10vw,150px)]">
+            <div class="wrap">
+                <div class="flex flex-wrap items-end justify-between gap-6 mb-[clamp(30px,5vw,70px)]">
+                    <div>
+                        <div class="meta text-paper/45 mb-5 num"
+                             data-ru="04 / На этой неделе">04 / This week</div>
+
+                        <h2 class="disp text-[clamp(38px,7.4vw,112px)] rv"
+                            data-ru="Загляни на кофе.">Drop by for coffee.</h2>
+                    </div>
+
+                    <span class="meta text-paper/45"
+                          data-ru="Вход свободный / места ограничены">
+                Free entry / limited spots
+            </span>
+                </div>
+
+                <div class="erow rv">
+                    <div class="meta eslot text-paper/50 num"
+                         data-ru="Пятница / 16:00">
+                        Friday / 16:00
+                    </div>
+
+                    <div class="disp etitle"
+                         data-ru="Кофейная викторина">
+                        Coffee quiz
+                    </div>
+
+                    <div class="meta enote text-paper/50"
+                         data-ru="Вопросы, команды и призы">
+                        Questions, teams & prizes
+                    </div>
+                </div>
+
+                <div class="erow rv">
+                    <div class="meta eslot text-paper/50 num"
+                         data-ru="Суббота / 14:00">
+                        Saturday / 14:00
+                    </div>
+
+                    <div class="disp etitle"
+                         data-ru="Латте-арт">
+                        Latte art
+                    </div>
+
+                    <div class="meta enote text-paper/50"
+                         data-ru="Попробуй нарисовать свою первую чашку">
+                        Make your first cup
+                    </div>
+                </div>
+
+                <div class="erow rv">
+                    <div class="meta eslot text-paper/50 num"
+                         data-ru="Воскресенье / 12:00">
+                        Sunday / 12:00
+                    </div>
+
+                    <div class="disp etitle"
+                         data-ru="Дегустация кофе">
+                        Coffee tasting
+                    </div>
+
+                    <div class="meta enote text-paper/50"
+                         data-ru="Попробуй разные вкусы">
+                        Try different flavours
+                    </div>
+                </div>
+
+                <div class="mt-10 flex flex-wrap items-center gap-x-10 gap-y-4">
+            <span class="meta text-paper/45"
+                  data-ru="На следующей неделе: мастер-класс по приготовлению кофе">
+                Next week: coffee workshop
+            </span>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <footer class="bg-orange text-ink pt-[clamp(50px,7vw,100px)] pb-10 overflow-hidden">
+        <div class="wrap">
+            <h2 class="disp text-[clamp(44px,12.4vw,196px)] leading-[.8] rv"
+                data-ru="Хорошие зёрна.<br>Никакой скуки.">
+                Good beans.<br>Never Boring.
+            </h2>
+
+            <div class="grid md:grid-cols-12 gap-y-10 gap-x-8 mt-[clamp(40px,7vw,110px)] pt-8 border-t border-ink/25">
+
+                <div class="md:col-span-3">
+                    <div class="meta text-ink/55 mb-4"
+                         data-ru="Где мы">
+                        Where
+                    </div>
+
+                    <div class="text-[15px] leading-[1.6]"
+                         data-ru="Литейный пр. 12<br>Санкт-Петербург">
+                        Liteyny Ave. 12<br>St. Petersburg
+                    </div>
+                </div>
+
+                <div class="md:col-span-3">
+                    <div class="meta text-ink/55 mb-4"
+                         data-ru="Когда">
+                        When
+                    </div>
+
+                    <div class="text-[15px] leading-[1.6] num"
+                         data-ru="Пн — Вс<br>08:00 — 23:00">
+                        Mon — Sun<br>08:00 — 23:00
+                    </div>
+                </div>
+
+                <div class="md:col-span-3">
+                    <div class="meta text-ink/55 mb-4"
+                         data-ru="Мы здесь">
+                        Follow
+                    </div>
+
+                    <div class="text-[15px] leading-[1.9]">
+                        <a class="nav-link inline-block" href="#top">VK</a>
+                    </div>
+                </div>
+
+                <div class="md:col-span-3">
+                    <div class="meta text-ink/55 mb-4"
+                         data-ru="Связаться">
+                        Say hi
+                    </div>
+
+                    <div class="text-[15px] leading-[1.9]">
+                        <a class="nav-link inline-block" href="#top">
+                            hello@badcoffee.spb
+                        </a><br>
+
+                        <a class="nav-link inline-block" href="#top">
+                            +7 000 000 00 00
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="flex flex-wrap justify-between gap-4 mt-14 meta text-ink/55">
+                <span>BAD COFFEE © 2026</span>
+                <span class="num">59.9386° N / 30.3141° E</span>
+                <span data-ru="Вымышленный концепт бренда">
+                Fictional brand concept
+            </span>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        var prog = document.getElementById('prog');
+        var nav = document.getElementById('nav');
+        var darkSel = ['#top','#lab','#events'];
+
+        function onScroll(){
+            var h = document.documentElement;
+            var max = h.scrollHeight - h.clientHeight;
+            prog.style.width = (max > 0 ? (h.scrollTop / max * 100) : 0) + '%';
+            var probe = nav.offsetHeight / 2 + 4;
+            var dark = false;
+            darkSel.forEach(function(sel){
+                var el = document.querySelector(sel); if(!el) return;
+                var r = el.getBoundingClientRect();
+                if(r.top <= probe && r.bottom >= probe) dark = true;
+            });
+            nav.classList.toggle('is-dark', dark);
+            nav.classList.toggle('is-light', !dark);
+        }
+        document.addEventListener('scroll', onScroll, {passive:true});
+        window.addEventListener('resize', onScroll);
+        onScroll();
+
+        var io = new IntersectionObserver(function(entries){
+            entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, {threshold:.15, rootMargin:'0px 0px -6% 0px'});
+        document.querySelectorAll('.rv, .clip').forEach(function(el, i){
+            el.style.transitionDelay = (Math.min(i % 4, 3) * 70) + 'ms';
+            io.observe(el);
+        });
+
+        /* menu hover: floating product shot */
+        var shot = document.getElementById('shot');
+        var shotImg = document.getElementById('shot-img');
+
+        var looks = {
+            espresso: {
+                image: 'images/espresso.jpg',
+                alt: 'Espresso'
+            },
+            americano: {
+                image: 'images/americano.jpg',
+                alt: 'Americano'
+            },
+            flatwhite: {
+                image: 'images/flatwhite.jpg',
+                alt: 'Flat white'
+            },
+            cappuccino: {
+                image: 'images/cappuccino.jpg',
+                alt: 'Cappuccino'
+            },
+            latte: {
+                image: 'images/latte.jpg',
+                alt: 'Latte'
+            }
+        };
+        var raf = null, tx = 0, ty = 0, cx = 0, cy = 0, started = false;
+        function loop(){
+            cx += (tx - cx) * .16; cy += (ty - cy) * .16;
+            shot.style.left = cx + 'px'; shot.style.top = cy + 'px';
+            raf = requestAnimationFrame(loop);
+        }
+        var fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if(fine && !reduce){
+            document.querySelectorAll('.mrow').forEach(function(row){
+                row.addEventListener('mouseenter', function(){
+                    var l = looks[row.dataset.shot];
+                    if(!l) return;
+                    shotImg.src = l.image;
+                    shotImg.alt = l.alt;
+                    shot.classList.add('on');
+                    if(!raf) loop();
+                });
+                row.addEventListener('mouseleave', function(){
+                    shot.classList.remove('on');
+                    if(raf){
+                        cancelAnimationFrame(raf);
+                        raf = null;
+                    }
+                });
+            });
+            document.getElementById('menu-list').addEventListener('mousemove', function(e){
+                var x = e.clientX + 200;
+                if(x > window.innerWidth - 170) x = e.clientX - 200;
+                tx = x; ty = e.clientY;
+                if(!started){ cx = tx; cy = ty; started = true; }
+            });
+        }
+
+        /* opening status (language-aware) */
+        var currentLang = 'en';
+        var clockText = {
+          en: { open: 'Open now — until 23:00', closed: 'Closed — opens 08:00' },
+          ru: { open: 'Открыто — до 23:00', closed: 'Закрыто — открытие в 08:00' }
+        };
+        (function(){
+          var el = document.getElementById('clock');
+          function tick(){
+            var h = new Date().getHours();
+            var open = h >= 8 && h < 23;
+            var t = clockText[currentLang];
+            el.textContent = open ? t.open : t.closed;
+            el.style.color = open ? '#FF5A1F' : '';
+          }
+          tick(); setInterval(tick, 30000);
+          window.__refreshClock = tick;
+        })();
+
+        /* language toggle: EN <-> RU */
+        (function(){
+          var btn = document.getElementById('langBtn');
+          var nodes = document.querySelectorAll('[data-ru]');
+
+          function setLang(lang){
+            currentLang = lang;
+            nodes.forEach(function(el){
+              if(el.dataset.enCache === undefined){ el.dataset.enCache = el.innerHTML; }
+              el.innerHTML = lang === 'ru' ? el.dataset.ru : el.dataset.enCache;
+            });
+            document.documentElement.lang = lang;
+            document.title = lang === 'ru'
+              ? 'BAD COFFEE — Кофе без скуки'
+              : 'BAD COFFEE — Coffee without boring';
+            btn.textContent = lang === 'ru' ? 'EN' : 'RU';
+            if (window.__refreshClock) window.__refreshClock();
+            try { localStorage.setItem('bc-lang', lang); } catch(e) {}
+          }
+
+          btn.addEventListener('click', function(){
+            setLang(currentLang === 'ru' ? 'en' : 'ru');
+          });
+
+          var saved = null;
+          try { saved = localStorage.getItem('bc-lang'); } catch(e) {}
+          if (saved === 'ru') setLang('ru');
+        })();
+    </script>
+</body>
+</html>
